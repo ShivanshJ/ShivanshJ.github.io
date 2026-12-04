@@ -21,6 +21,8 @@ Invoke this skill whenever writing, drafting, editing, or reviewing any `.mdx` f
 
 Write conversationally but precisely. Contractions fine. Casual asides in parentheses fine. Confident but curious — "this got me perplexed" is good. Occasionally wry. No emojis. No corporate hedging ("it's worth noting that", "arguably", "in a sense"). No LinkedIn cadence.
 
+Write with a natural human flow. Avoid em dashes; use commas, periods, or parentheses instead. Watch for stiff transition words such as "yet," "moreover," and "therefore" when they make the prose sound formal or beginnerish. Prefer a direct connection between ideas, and read sentences aloud to check that they sound like something a thoughtful person would say.
+
 ## Structure
 
 1. **Hook** — one or two sentences: a concrete observation, a puzzle, a scene, or a personal moment

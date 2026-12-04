@@ -1,0 +1,24 @@
+---
+title: "Coding agent UX: AX?"
+date: "2026-10-29"
+description: "Code is read by people and agents before it is changed. A couple of practical habits make that reading and the next edit less fragile."
+topic: "tech"
+---
+
+Most code is read more often than it's written. More and more, the reader is a coding agent: it reads the files, infers the structure, and changes the code based on what it thinks everything means.
+
+**Readable code is an instruction to whoever has to change it next.**
+
+It's easy to forget until you watch someone trace a feature across a maze of folders, helpers, and names that describe implementation details instead of the problem. The code may run perfectly. If its shape hides the main path, every reader has to reconstruct the design before making a change.
+
+That's the idea behind [survival-skills](https://github.com/ShivanshJ/survival-skills), a small set of reusable skills for coding agents. One treats code as an interface: put the main flow where it's easy to find, name things in the language of the problem, and keep related pieces close. The other guards against a different trap: abstracting too early.
+
+Two similar chunks of code can look like a pattern. A third real example tells you whether they share a shape or only look alike by accident. Until then, a little repetition is often cheaper than teaching the codebase the wrong abstraction.
+
+These habits matter with agents because they work from the structure we give them. A clear entry point is a map. A domain name is a signpost. An unnecessary layer is another turn where the reader can lose the plot. When related context is scattered, the agent has to grep for it, read another file, and carry those findings into its next reasoning cycle. That can mean more context sent to the model and more cycles spent rebuilding a picture the codebase could have made obvious.
+
+This is close to the Gestalt principle of proximity: things placed near each other are perceived as related. In code, keeping a feature's main flow and the pieces it depends on nearby helps both people and agents see the shape of the work. Confusing code costs humans time and gives agents room to build confidently on a misunderstanding.
+
+The useful question isn't “does this follow a principle?” It's **will the next reader understand where to start and what can safely change?**
+
+The best survival skill is leaving the next reader fewer places to get lost.
