@@ -15,9 +15,9 @@ That's the idea behind [survival-skills](https://github.com/ShivanshJ/survival-s
 
 Two similar chunks of code can look like a pattern. A third real example tells you whether they share a shape or only look alike by accident. Until then, a little repetition is often cheaper than teaching the codebase the wrong abstraction.
 
-These habits matter with agents because they work from the structure we give them. A clear entry point is a map. A domain name is a signpost. An unnecessary layer is another turn where the reader can lose the plot. When related context is scattered, the agent has to grep for it, read another file, and carry those findings into its next reasoning cycle. That can mean more context sent to the model and more cycles spent rebuilding a picture the codebase could have made obvious.
+These habits matter with agents because they work from the structure we give them. A clear entry point is a map. A domain name is a signpost. An unnecessary layer is another turn where the reader can lose the plot. When related context is scattered, the agent has to run another `grep`, read another file, and send the relevant context through the network to its model provider. That's another round trip and another reasoning cycle spent piecing together something the codebase could have made obvious.
 
-This is close to the Gestalt principle of proximity: things placed near each other are perceived as related. In code, keeping a feature's main flow and the pieces it depends on nearby helps both people and agents see the shape of the work. Confusing code costs humans time and gives agents room to build confidently on a misunderstanding.
+This echoes the [Gestalt principles](https://www.gestaltprinciples.com/), especially proximity: things placed near each other are perceived as related. In code, keeping a feature's main flow and the pieces it depends on nearby helps both people and agents see the shape of the work. Confusing code costs humans time and gives agents room to build confidently on a misunderstanding.
 
 The useful question isn't “does this follow a principle?” It's **will the next reader understand where to start and what can safely change?**
 
