@@ -65,6 +65,26 @@ const canonicalUrl = `${site.url}/blog/${post.slug}`;
     padding: 48px 24px 96px;
   }
 
+  :global(html[data-theme="light"]) .article-shell {
+    max-width: 78ch;
+    min-height: 100vh;
+    padding: 48px 44px 96px;
+    background: rgb(253 253 253 / 0.93);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    box-shadow: 0 0 48px var(--shadow-sm);
+  }
+
+  @media (max-width: 768px) {
+    :global(html[data-theme="light"]) .article-shell {
+      padding: 32px 20px 72px;
+      border-left: 0;
+      border-right: 0;
+    }
+  }
+
   .article-nav {
     margin-bottom: 40px;
   }
