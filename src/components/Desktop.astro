@@ -49,6 +49,9 @@ const desktopIcons = [
 <MenuBar />
 
 <main class="dw-desktop" aria-label="Desktop">
+  <ShatterFlow />
+  <HeroPlate />
+
   <div class="dw-icon-grid">
     {desktopIcons.map((ic) => (
       <DesktopIcon
@@ -61,9 +64,6 @@ const desktopIcons = [
       />
     ))}
   </div>
-
-  <ShatterFlow />
-  <HeroPlate />
 </main>
 
 <ReadmeWindow />
@@ -150,6 +150,7 @@ const desktopIcons = [
     position: absolute;
     top: 24px;
     right: 24px;
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(1, 84px);
     gap: 12px;
