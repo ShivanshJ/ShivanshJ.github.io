@@ -47,8 +47,8 @@
     inset: 0;
     background-image: repeating-linear-gradient(
       to bottom,
-      rgba(0, 0, 0, 0.25) 0px,
-      rgba(0, 0, 0, 0.25) 1px,
+      var(--shadow-sm) 0px,
+      var(--shadow-sm) 1px,
       transparent 1px,
       transparent 3px
     );
@@ -77,6 +77,14 @@
       // Flow: bars enter at LEFT as tall, noise-scattered streaks and
       // COALESCE past the transition line into a clean grid of tiny
       // squares on the right. Not symmetric shatter — directional.
+      const css = getComputedStyle(document.documentElement);
+      const readRgb = (name: string, fallback: [number, number, number]): [number, number, number] => {
+        const parts = css.getPropertyValue(name).trim().split(/\s+/).map(Number);
+        return parts.length === 3 && parts.every(Number.isFinite)
+          ? (parts as [number, number, number])
+          : fallback;
+      };
+
       const cfg = {
         pitch: 8,            // grid spacing (px, css units)
         rows: 14,            // vertical rows
@@ -97,10 +105,10 @@
         hoverRadiusX: 60,    // px — how wide a cluster of columns lights up
         hoverRadiusY: 50,    // px — how far above/below cursor still counts
         hoverDelayStep: 0.05,// seconds per column-step from cursor
-        // CRT palette (rgb triplets)
-        colorBar:     [128, 255, 176],   // bright phosphor green (bar/streak)
-        colorScatter: [ 90, 220, 150],   // dimmer green (settled squares)
-        colorDark:    [ 12,  60,  40],   // rare dim dot
+        // CRT palette (pulled from global.css tokens)
+        colorBar:     readRgb('--crt-phosphor-bar',     [128, 255, 176]),
+        colorScatter: readRgb('--crt-phosphor-scatter', [ 90, 220, 150]),
+        colorDark:    readRgb('--crt-phosphor-dark',    [ 12,  60,  40]),
         darkChance: 0.03,
       };
 

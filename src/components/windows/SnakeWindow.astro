@@ -67,7 +67,7 @@ import Window from '../desktop/Window.astro';
     width: 320px;
     height: 320px;
     border: 1px solid var(--border);
-    background: rgba(0, 0, 0, 0.35);
+    background: var(--well);
     image-rendering: pixelated;
   }
   .dw-snake-stage::before,
@@ -95,7 +95,7 @@ import Window from '../desktop/Window.astro';
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: rgba(0, 0, 0, 0.55);
+    background: var(--scrim);
     text-align: center;
     pointer-events: none;
     transition: opacity 200ms ease;
@@ -144,7 +144,7 @@ import Window from '../desktop/Window.astro';
     padding: 2px 6px;
     border: 1px solid var(--border);
     border-radius: 3px;
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--tint-subtle);
     color: var(--text);
     font-family: "Geist Mono Variable", ui-monospace, monospace;
     font-size: 11px;
@@ -170,13 +170,14 @@ import Window from '../desktop/Window.astro';
     const COLS = canvas.width / CELL;
     const ROWS = canvas.height / CELL;
 
-    // --- Colors pulled once, cached from CSS vars for consistency
+    // --- Colors pulled once from global.css tokens for consistency
     const css = getComputedStyle(document.documentElement);
-    const ACCENT = css.getPropertyValue('--accent').trim() || '#4C8BF5';
-    const MUTED  = 'rgba(255, 255, 255, 0.20)';
-    const GRID   = 'rgba(255, 255, 255, 0.03)';
-    const HEAD   = '#FFFFFF';
-    const FOOD   = '#FF3B30';
+    const tok = (name: string) => css.getPropertyValue(name).trim();
+    const ACCENT = tok('--accent');
+    const GRID   = tok('--tint-subtle');
+    const STAGE  = tok('--scrim');
+    const HEAD   = tok('--text');
+    const FOOD   = tok('--danger');
 
     // --- State
     let snake: V[] = [];
@@ -218,7 +219,7 @@ import Window from '../desktop/Window.astro';
     };
 
     const drawGrid = () => {
-      ctx.fillStyle = 'rgba(0,0,0,0.5)';
+      ctx.fillStyle = STAGE;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = GRID;
       for (let x = 0; x < COLS; x++) {

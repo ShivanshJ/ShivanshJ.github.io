@@ -80,7 +80,7 @@ const endpoint = site.analyticsEndpoint;
     color: var(--muted);
   }
   .dw-adm-status.ok  { color: var(--accent); }
-  .dw-adm-status.err { color: #FF3B30; }
+  .dw-adm-status.err { color: var(--danger); }
 
   .dw-adm-totals {
     display: flex;
@@ -118,7 +118,7 @@ const endpoint = site.analyticsEndpoint;
   .dw-adm-panel {
     padding: 14px 16px;
     border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--tint-faint);
   }
   .dw-adm-title {
     margin: 0 0 10px;
@@ -147,7 +147,7 @@ const endpoint = site.analyticsEndpoint;
   .dw-adm th, .dw-adm td {
     text-align: left;
     padding: 5px 6px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid var(--border-subtle);
   }
   .dw-adm th {
     font-size: 10px;
@@ -168,7 +168,7 @@ const endpoint = site.analyticsEndpoint;
   .dw-adm-del {
     background: transparent;
     border: 0;
-    color: #FF3B30;
+    color: var(--danger);
     font-family: inherit;
     font-size: 16px;
     font-weight: 900;
@@ -183,7 +183,7 @@ const endpoint = site.analyticsEndpoint;
   }
   .dw-adm-del:hover {
     opacity: 1;
-    background: rgba(255, 59, 48, 0.14);
+    background: var(--danger-soft);
     transform: scale(1.1);
   }
   .dw-adm-del[disabled] { opacity: 0.2; cursor: not-allowed; }

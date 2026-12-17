@@ -62,7 +62,7 @@ const { entries } = Astro.props;
     display: flex;
     flex-direction: column;
     border-right: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.015);
+    background: var(--tint-faint);
     padding: 16px 0 0;
     overflow-y: auto;
   }
@@ -106,11 +106,11 @@ const { entries } = Astro.props;
     transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
   }
   .dw-work-sidebar-item:hover {
-    background: rgba(76, 139, 245, 0.06);
+    background: var(--accent-wash);
     color: var(--accent);
   }
   .dw-work-sidebar-item.is-active {
-    background: rgba(76, 139, 245, 0.10);
+    background: var(--accent-tint);
     border-left-color: var(--accent);
   }
   .dw-work-sidebar-item.is-active .dw-work-sidebar-name { color: var(--accent); }
@@ -143,7 +143,7 @@ const { entries } = Astro.props;
     margin: auto 0 0;
     padding: 10px 16px 12px;
     border-top: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.015);
+    background: var(--tint-faint);
     font-family: "Geist Mono Variable", ui-monospace, monospace;
     font-size: 10px;
     text-transform: uppercase;

@@ -37,7 +37,7 @@ const desktopIcons = [
   { id: 'signal',  label: 'Signal',       kind: 'folder' as const, badge: signals.length },
   { id: 'contact', label: 'Contact.txt',  kind: 'doc'    as const },
   { id: 'readme',  label: 'README.txt',   kind: 'doc'    as const },
-  { id: 'snake',   label: 'Snake',        kind: 'app'    as const, glyph: '🐍', color: '#22C55E' },
+  { id: 'snake',   label: 'Snake',        kind: 'app'    as const, glyph: '🐍', color: 'var(--icon-green)' },
 ];
 ---
 <div class="dw-boot" aria-hidden="true">
@@ -90,7 +90,7 @@ const desktopIcons = [
     left: 0;
     right: 0;
     height: 50%;
-    background: #000;
+    background: var(--crt-black);
     will-change: transform;
   }
   .dw-boot-top {
@@ -108,10 +108,10 @@ const desktopIcons = [
     top: 50%;
     height: 2px;
     margin-top: -1px;
-    background: #eaf5ff;
+    background: var(--crt-beam);
     box-shadow:
-      0 0 6px 1px rgba(180, 220, 255, 0.9),
-      0 0 22px 6px rgba(120, 190, 255, 0.55);
+      0 0 6px 1px var(--crt-glow-inner),
+      0 0 22px 6px var(--crt-glow-outer);
     transform: scaleX(0.02);
     transform-origin: 50% 50%;
     animation:

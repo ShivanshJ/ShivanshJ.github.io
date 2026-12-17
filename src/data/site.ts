@@ -12,7 +12,7 @@ export const site = {
   behance: 'https://www.behance.net/ShivanshJ',
 
   url: 'https://shivanshj.github.io',
-  themeColor: '#232323',
+  themeColor: '#232323', // must match --bg-rgb in src/styles/global.css (meta tag can't use CSS vars)
 
   // Cloudflare Worker that records hits and serves /stats.
   // Update this after `wrangler deploy` prints the live URL.

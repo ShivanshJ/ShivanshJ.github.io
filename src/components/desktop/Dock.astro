@@ -11,13 +11,13 @@ interface DockItem {
   iconSrc?: string;
 }
 const items: DockItem[] = [
-  { id: 'finder',   label: 'Finder',   window: 'readme',  color: '#3A7BD5', glyph: '☺' },
-  { id: 'work',     label: 'Work',     window: 'work',    color: '#4C8BF5', glyph: '⌘' },
-  { id: 'signal',   label: 'Signal',   window: 'signal',  color: '#8B5CF6', glyph: '✦' },
-  { id: 'mail',     label: 'Contact',  window: 'contact', color: '#22C55E', glyph: '✉' },
-  { id: 'github',   label: 'GitHub',   href: site.github,   color: '#1F1F24', iconSrc: '/github-mark.svg' },
-  { id: 'linkedin', label: 'LinkedIn', href: site.linkedin, color: '#0A66C2', glyph: 'in' },
-  { id: 'trash',    label: 'Trash',    color: '#4A4A52', glyph: '🗑' },
+  { id: 'finder',   label: 'Finder',   window: 'readme',  color: 'var(--icon-folder-bot)', glyph: '☺' },
+  { id: 'work',     label: 'Work',     window: 'work',    color: 'var(--accent)',          glyph: '⌘' },
+  { id: 'signal',   label: 'Signal',   window: 'signal',  color: 'var(--icon-purple)',     glyph: '✦' },
+  { id: 'mail',     label: 'Contact',  window: 'contact', color: 'var(--icon-green)',      glyph: '✉' },
+  { id: 'github',   label: 'GitHub',   href: site.github,   color: 'var(--icon-dark)',     iconSrc: '/github-mark.svg' },
+  { id: 'linkedin', label: 'LinkedIn', href: site.linkedin, color: 'var(--icon-linkedin)', glyph: 'in' },
+  { id: 'trash',    label: 'Trash',    color: 'var(--icon-muted)', glyph: '🗑' },
 ];
 ---
 <div class="dw-dock" role="toolbar" aria-label="Dock">
@@ -52,18 +52,18 @@ const items: DockItem[] = [
     align-items: flex-end;
     gap: 6px;
     padding: 6px 10px;
-    background: rgba(28, 28, 28, 0.72);
+    background: var(--chrome-dock);
     backdrop-filter: blur(30px) saturate(180%);
     -webkit-backdrop-filter: blur(30px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-subtle);
     border-radius: 18px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 12px 40px var(--shadow-md);
     z-index: 900;
   }
   .dw-dock-sep {
     width: 1px;
     height: 44px;
-    background: rgba(255, 255, 255, 0.15);
+    background: var(--border);
     margin: 0 4px;
   }
   .dw-dock-item {
@@ -71,9 +71,9 @@ const items: DockItem[] = [
     width: 52px;
     height: 52px;
     border-radius: 12px;
-    border: 0.5px solid rgba(0, 0, 0, 0.35);
-    background: linear-gradient(180deg, color-mix(in srgb, var(--dock-color) 90%, white 10%), var(--dock-color));
-    color: white;
+    border: 0.5px solid var(--shadow-sm);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--dock-color) 90%, var(--text) 10%), var(--dock-color));
+    color: var(--text);
     font-family: -apple-system, "SF Pro Text", sans-serif;
     font-size: 22px;
     font-weight: 700;
@@ -83,7 +83,7 @@ const items: DockItem[] = [
     cursor: default;
     transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
     padding: 0;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 12px var(--shadow-sm);
   }
   .dw-dock-item:hover {
     transform: translateY(-10px) scale(1.15);
@@ -100,8 +100,8 @@ const items: DockItem[] = [
     bottom: calc(100% + 8px);
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(0, 0, 0, 0.8);
-    color: white;
+    background: var(--tooltip-bg);
+    color: var(--text);
     font-size: 11px;
     font-weight: 500;
     padding: 3px 8px;

@@ -3,15 +3,84 @@
 @tailwind utilities;
 
 :root {
-  --bg: #232323;                       /* charcoal ground */
-  --text: #FFFFFF;
-  --surface: #2C2C2C;                  /* window bodies — 1 step lighter than bg */
-  --surface-hover: #363636;
-  --border: rgba(255, 255, 255, 0.16);
-  --muted: rgba(255, 255, 255, 0.55);
-  --accent: #4C8BF5;                   /* signal blue */
-  --accent-soft: rgba(76, 139, 245, 0.14);
-  --accent-line: rgba(76, 139, 245, 0.4); /* underline / subtle border tint */
+  /* ── Palette primitives (single source of truth — edit here to re-theme) ── */
+  --bg-rgb: 35 35 35;               /* #232323 charcoal ground (also sync site.ts themeColor) */
+  --surface-rgb: 44 44 44;          /* #2C2C2C window bodies — 1 step lighter than bg */
+  --surface-hover-rgb: 54 54 54;    /* #363636 */
+  --ink-rgb: 255 255 255;           /* #FFFFFF foreground ink */
+  --black-rgb: 0 0 0;               /* #000000 shadows, scrims & wells */
+  --accent-rgb: 76 139 245;         /* #4C8BF5 signal blue */
+  --danger-rgb: 255 59 48;          /* #FF3B30 errors, badges & food */
+
+  /* ── Surfaces & chrome ──────────────────────────────────────────────────── */
+  --bg: rgb(var(--bg-rgb));
+  --surface: rgb(var(--surface-rgb));
+  --surface-hover: rgb(var(--surface-hover-rgb));
+  --surface-window: rgb(var(--surface-rgb) / 0.88);
+  --surface-modal: rgb(var(--surface-rgb) / 0.95);
+  --chrome-bar: rgb(20 20 20 / 0.65);
+  --chrome-dock: rgb(28 28 28 / 0.72);
+  --well: rgb(var(--black-rgb) / 0.35);
+  --scrim: rgb(var(--black-rgb) / 0.55);
+  --tooltip-bg: rgb(var(--black-rgb) / 0.80);
+
+  /* ── Text ───────────────────────────────────────────────────────────────── */
+  --text: rgb(var(--ink-rgb));
+  --text-body: rgb(var(--ink-rgb) / 0.90);
+  --text-secondary: rgb(var(--ink-rgb) / 0.78);
+  --muted: rgb(var(--ink-rgb) / 0.55);
+  --text-on-accent: #0B0B0B;
+
+  /* ── Borders, tints & scrollbars ────────────────────────────────────────── */
+  --border-subtle: rgb(var(--ink-rgb) / 0.07);
+  --border: rgb(var(--ink-rgb) / 0.16);
+  --border-strong: rgb(var(--ink-rgb) / 0.32);
+  --tint-faint: rgb(var(--ink-rgb) / 0.02);
+  --tint-subtle: rgb(var(--ink-rgb) / 0.04);
+  --tint-hover: rgb(var(--ink-rgb) / 0.10);
+  --scrollbar: rgb(var(--ink-rgb) / 0.24);
+  --scrollbar-hover: rgb(var(--ink-rgb) / 0.36);
+
+  /* ── Accent scale ───────────────────────────────────────────────────────── */
+  --accent: rgb(var(--accent-rgb));
+  --accent-wash: rgb(var(--accent-rgb) / 0.06);
+  --accent-tint: rgb(var(--accent-rgb) / 0.10);
+  --accent-soft: rgb(var(--accent-rgb) / 0.14);
+  --accent-ring: rgb(var(--accent-rgb) / 0.25);
+  --accent-line: rgb(var(--accent-rgb) / 0.45);
+
+  /* ── Status ─────────────────────────────────────────────────────────────── */
+  --danger: rgb(var(--danger-rgb));
+  --danger-soft: rgb(var(--danger-rgb) / 0.14);
+
+  /* ── Shadows ────────────────────────────────────────────────────────────── */
+  --shadow-sm: rgb(var(--black-rgb) / 0.35);
+  --shadow-md: rgb(var(--black-rgb) / 0.50);
+  --shadow-text: rgb(var(--black-rgb) / 0.60);
+
+  /* ── Desktop chrome & icon accents ──────────────────────────────────────── */
+  --tl-close: #FF5F57;
+  --tl-min: #FEBC2E;
+  --tl-max: #28C840;
+  --icon-folder-top: #7EB8FF;
+  --icon-folder-bot: #3A7BD5;
+  --icon-doc-paper: #FAFAFA;
+  --icon-doc-fold: #D4D4D8;
+  --icon-doc-line: #8A8A93;
+  --icon-dark: #1F1F24;
+  --icon-muted: #4A4A52;
+  --icon-purple: #8B5CF6;
+  --icon-green: #22C55E;
+  --icon-linkedin: #0A66C2;
+
+  /* ── CRT boot & phosphor effects ────────────────────────────────────────── */
+  --crt-black: rgb(var(--black-rgb));
+  --crt-beam: #EAF5FF;
+  --crt-glow-inner: rgb(180 220 255 / 0.90);
+  --crt-glow-outer: rgb(120 190 255 / 0.55);
+  --crt-phosphor-bar: 128 255 176;
+  --crt-phosphor-scatter: 90 220 150;
+  --crt-phosphor-dark: 12 60 40;
 }
 
 html {

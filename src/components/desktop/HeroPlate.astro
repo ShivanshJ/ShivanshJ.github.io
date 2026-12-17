@@ -24,8 +24,8 @@ const {
     position: absolute;
     left: 32px;
     top: 32px;
-    color: white;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    color: var(--text);
+    text-shadow: 0 2px 8px var(--shadow-text);
     pointer-events: none;
     max-width: 60%;
   }
@@ -40,7 +40,7 @@ const {
   .dw-plate-sub {
     margin-top: 12px;
     font-size: clamp(14px, 1.4vw, 18px);
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--text-secondary);
     letter-spacing: -0.005em;
   }
   .dw-plate-tagline {
