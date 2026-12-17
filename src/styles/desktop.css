@@ -308,7 +308,7 @@ a.dw-chip-link:hover {
   line-height: 1;
   text-transform: uppercase;
   letter-spacing: 0.10em;
-  color: var(--text);
+  color: var(--on-color);
   background: var(--accent);
   border: 1px solid var(--accent);
   border-radius: 3px;

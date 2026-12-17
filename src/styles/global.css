@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  /* ── Palette primitives (single source of truth — edit here to re-theme) ── */
+  /* ── Palette primitives — Dark mode (default) ───────────────────────────── */
   --bg-rgb: 35 35 35;               /* #232323 charcoal ground (also sync site.ts themeColor) */
   --surface-rgb: 44 44 44;          /* #2C2C2C window bodies — 1 step lighter than bg */
   --surface-hover-rgb: 54 54 54;    /* #363636 */
@@ -30,6 +30,7 @@
   --text-secondary: rgb(var(--ink-rgb) / 0.78);
   --muted: rgb(var(--ink-rgb) / 0.55);
   --text-on-accent: #0B0B0B;
+  --on-color: #FFFFFF;              /* glyphs/badges on saturated tiles in both modes */
 
   /* ── Borders, tints & scrollbars ────────────────────────────────────────── */
   --border-subtle: rgb(var(--ink-rgb) / 0.07);
@@ -81,6 +82,61 @@
   --crt-phosphor-bar: 128 255 176;
   --crt-phosphor-scatter: 90 220 150;
   --crt-phosphor-dark: 12 60 40;
+}
+
+/* ── Misty light mode override ────────────────────────────────────────────── */
+:root[data-theme="light"] {
+  --bg-rgb: 219 219 219;            /* #DBDBDB pure neutral mist ground */
+  --surface-rgb: 253 253 253;       /* #FDFDFD crisp white paper window bodies */
+  --surface-hover-rgb: 240 240 240; /* #F0F0F0 */
+  --ink-rgb: 14 14 14;              /* #0E0E0E true black ink */
+  --accent-rgb: 200 62 11;          /* #C83E0B Dieter Rams vermilion orange */
+  --danger-rgb: 186 72 62;          /* #BA483E muted brick-red badges & food */
+
+  --surface-window: rgb(var(--surface-rgb) / 0.90);
+  --surface-modal: rgb(var(--surface-rgb) / 0.95);
+  --chrome-bar: rgb(250 250 250 / 0.78);
+  --chrome-dock: rgb(250 250 250 / 0.78);
+  --well: rgb(var(--ink-rgb) / 0.055);
+  --scrim: rgb(var(--bg-rgb) / 0.84);
+  --tooltip-bg: rgb(var(--surface-rgb) / 0.96);
+
+  --text-secondary: rgb(var(--ink-rgb) / 0.74);
+  --muted: rgb(var(--ink-rgb) / 0.56);
+  --text-on-accent: #FFFFFF;
+
+  --border-subtle: rgb(var(--ink-rgb) / 0.10);
+  --border: rgb(var(--ink-rgb) / 0.17);
+  --border-strong: rgb(var(--ink-rgb) / 0.32);
+  --tint-faint: rgb(var(--ink-rgb) / 0.025);
+  --tint-subtle: rgb(var(--ink-rgb) / 0.05);
+  --tint-hover: rgb(var(--ink-rgb) / 0.09);
+  --scrollbar: rgb(var(--ink-rgb) / 0.24);
+  --scrollbar-hover: rgb(var(--ink-rgb) / 0.38);
+
+  --shadow-sm: rgb(var(--black-rgb) / 0.14);
+  --shadow-md: rgb(var(--black-rgb) / 0.22);
+  --shadow-text: rgb(255 255 255 / 0.35);
+
+  /* Option B: Crisp paper + ink outline desktop & dock icons */
+  --icon-folder-top: #FAFAFA;
+  --icon-folder-bot: #F2F2F2;
+  --icon-doc-paper: #FFFFFF;
+  --icon-doc-fold: #DCDCDC;
+  --icon-doc-line: #141414;
+  --icon-dark: #141414;
+  --icon-muted: #FFFFFF;
+  --icon-purple: #FFFFFF;
+  --icon-green: #FFFFFF;
+  --icon-linkedin: #141414;
+
+  --crt-black: rgb(var(--bg-rgb));
+  --crt-beam: #C83E0B;
+  --crt-glow-inner: rgb(200 62 11 / 0.85);
+  --crt-glow-outer: rgb(200 62 11 / 0.35);
+  --crt-phosphor-bar: 12 12 12;
+  --crt-phosphor-scatter: 34 34 34;
+  --crt-phosphor-dark: 84 84 84;
 }
 
 html {

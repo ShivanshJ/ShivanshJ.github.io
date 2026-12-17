@@ -153,6 +153,7 @@ const openWindow = (id: string, sourceEl?: HTMLElement) => {
   win.classList.add('is-open');
   bringToFront(win);
   openWindows.add(id);
+  syncDockActive();
 
   if (!wasOpen) {
     playOpenSound();
@@ -173,12 +174,20 @@ const openWindow = (id: string, sourceEl?: HTMLElement) => {
 // so we don't trip the temporal dead zone.
 (window as any).__dwOpen = openWindow;
 
+const syncDockActive = () => {
+  document.querySelectorAll<HTMLElement>('.dw-dock-item[data-window]').forEach((el) => {
+    const wid = el.dataset.window;
+    el.classList.toggle('is-active', Boolean(wid && openWindows.has(wid)));
+  });
+};
+
 const closeWindow = (id: string) => {
   playCloseSound();
   const win = document.getElementById(`dw-window-${id}`);
   if (!win) return;
   win.classList.remove('is-open');
   openWindows.delete(id);
+  syncDockActive();
   const route = WINDOW_ROUTES[id];
   if (route && location.pathname.startsWith(route)) {
     history.pushState({}, '', '/');
@@ -192,6 +201,7 @@ const minimizeWindow = (id: string) => {
   setTimeout(() => {
     win.classList.remove('is-open', 'is-minimizing');
     openWindows.delete(id);
+    syncDockActive();
   }, 240);
 };
 
@@ -268,6 +278,7 @@ const init = () => {
         if (id) openWindows.add(id);
         centerWindow(win);
         bringToFront(win);
+        syncDockActive();
       }
     }
 

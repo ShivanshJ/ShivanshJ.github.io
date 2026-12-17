@@ -45,6 +45,7 @@
         uniform float u_time;
         uniform vec2 u_mouse;         // canvas pixel coords
         uniform float u_mouseEnabled; // 0 / 1
+        uniform float u_light;        // 0 = dark charcoal, 1 = misty light
 
         // hash + value noise
         float hash(vec2 p) {
@@ -143,8 +144,11 @@
           float steps = 4.0;
           float q = floor(v * steps + b) / steps;
 
-          // Very dark grey base (revealed under cursor) → soft mid-grey max
-          vec3 col = vec3(mix(0.055, 0.55, q));
+          // Dark mode: very dark grey base → soft mid-grey max
+          // Light mode: pure monochrome mist — matte light-grey base → charcoal fog max
+          vec3 darkCol  = vec3(mix(0.055, 0.55, q));
+          vec3 lightCol = vec3(mix(0.86, 0.36, q));
+          vec3 col = mix(darkCol, lightCol, u_light);
 
           gl_FragColor = vec4(col, 1.0);
         }
@@ -178,7 +182,12 @@
       const uTime = gl.getUniformLocation(prog, 'u_time');
       const uMouse = gl.getUniformLocation(prog, 'u_mouse');
       const uMouseEnabled = gl.getUniformLocation(prog, 'u_mouseEnabled');
+      const uLight = gl.getUniformLocation(prog, 'u_light');
       gl.uniform2f(uRes, canvas.width, canvas.height);
+
+      let targetLight = document.documentElement.dataset.theme === 'light' ? 1 : 0;
+      let curLight = targetLight;
+      gl.uniform1f(uLight, curLight);
 
       const isTouch = matchMedia('(hover: none)').matches;
       gl.uniform1f(uMouseEnabled, isTouch ? 0 : 1);
@@ -217,12 +226,25 @@
         curX += (targetX - curX) * alpha;
         curY += (targetY - curY) * alpha;
 
+        const lightAlpha = 1 - Math.exp(-10 * dt);
+        curLight += (targetLight - curLight) * lightAlpha;
+
         gl.uniform1f(uTime, (now - start) / 1000);
         gl.uniform2f(uMouse, curX, curY);
+        gl.uniform1f(uLight, curLight);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
         if (!reduce) raf = requestAnimationFrame(draw);
       };
+
+      window.addEventListener('dw-theme-change', () => {
+        targetLight = document.documentElement.dataset.theme === 'light' ? 1 : 0;
+        if (reduce) {
+          curLight = targetLight;
+          gl.uniform1f(uLight, curLight);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+      });
 
       if (reduce) {
         gl.uniform1f(uTime, 0);

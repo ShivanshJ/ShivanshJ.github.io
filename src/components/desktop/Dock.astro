@@ -26,7 +26,7 @@ const items: DockItem[] = [
       {i === items.length - 1 && <div class="dw-dock-sep" aria-hidden="true"></div>}
       <button
         type="button"
-        class="dw-dock-item"
+        class={`dw-dock-item dw-dock-item-${it.id}`}
         data-window={it.window}
         data-href={it.href}
         aria-label={it.label}
@@ -72,8 +72,8 @@ const items: DockItem[] = [
     height: 52px;
     border-radius: 12px;
     border: 0.5px solid var(--shadow-sm);
-    background: linear-gradient(180deg, color-mix(in srgb, var(--dock-color) 90%, var(--text) 10%), var(--dock-color));
-    color: var(--text);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--dock-color) 90%, var(--on-color) 10%), var(--dock-color));
+    color: var(--on-color);
     font-family: -apple-system, "SF Pro Text", sans-serif;
     font-size: 22px;
     font-weight: 700;
@@ -87,6 +87,45 @@ const items: DockItem[] = [
   }
   .dw-dock-item:hover {
     transform: translateY(-10px) scale(1.15);
+  }
+  .dw-dock-item::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 12px;
+    height: 2.5px;
+    border-radius: 999px;
+    background: var(--accent);
+    transform: translateX(-50%) scaleX(0);
+    opacity: 0;
+    transition: transform 160ms ease, opacity 160ms ease;
+  }
+  .dw-dock-item.is-active::after {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 1;
+  }
+
+  /* Light mode Option B: crisp paper + ink outline dock tiles */
+  :global(html[data-theme="light"]) .dw-dock-item-finder,
+  :global(html[data-theme="light"]) .dw-dock-item-signal,
+  :global(html[data-theme="light"]) .dw-dock-item-mail,
+  :global(html[data-theme="light"]) .dw-dock-item-trash {
+    background: #FFFFFF;
+    color: #141414;
+    border: 1.25px solid #141414;
+    box-shadow: 0 2px 6px var(--shadow-sm);
+  }
+  :global(html[data-theme="light"]) .dw-dock-item-work {
+    background: var(--accent);
+    color: var(--on-color);
+    border: 1px solid rgb(14 14 14 / 0.18);
+  }
+  :global(html[data-theme="light"]) .dw-dock-item-github,
+  :global(html[data-theme="light"]) .dw-dock-item-linkedin {
+    background: #141414;
+    color: var(--on-color);
+    border: 1px solid #141414;
   }
   .dw-dock-glyph { display: block; line-height: 1; }
   .dw-dock-img {
@@ -102,6 +141,8 @@ const items: DockItem[] = [
     transform: translateX(-50%);
     background: var(--tooltip-bg);
     color: var(--text);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 2px 8px var(--shadow-sm);
     font-size: 11px;
     font-weight: 500;
     padding: 3px 8px;

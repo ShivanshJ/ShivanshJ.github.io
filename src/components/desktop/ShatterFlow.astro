@@ -55,6 +55,13 @@
     mix-blend-mode: multiply;
     opacity: 0.5;
   }
+  :global(html[data-theme="light"]) .dw-shatter {
+    opacity: 0.95;
+    mix-blend-mode: multiply;
+  }
+  :global(html[data-theme="light"]) .dw-shatter-scanlines {
+    opacity: 0.16;
+  }
   @media (max-width: 768px) {
     .dw-shatter {
       height: 160px;
@@ -77,8 +84,8 @@
       // Flow: bars enter at LEFT as tall, noise-scattered streaks and
       // COALESCE past the transition line into a clean grid of tiny
       // squares on the right. Not symmetric shatter — directional.
-      const css = getComputedStyle(document.documentElement);
       const readRgb = (name: string, fallback: [number, number, number]): [number, number, number] => {
+        const css = getComputedStyle(document.documentElement);
         const parts = css.getPropertyValue(name).trim().split(/\s+/).map(Number);
         return parts.length === 3 && parts.every(Number.isFinite)
           ? (parts as [number, number, number])
@@ -105,12 +112,23 @@
         hoverRadiusX: 60,    // px — how wide a cluster of columns lights up
         hoverRadiusY: 50,    // px — how far above/below cursor still counts
         hoverDelayStep: 0.05,// seconds per column-step from cursor
-        // CRT palette (pulled from global.css tokens)
-        colorBar:     readRgb('--crt-phosphor-bar',     [128, 255, 176]),
-        colorScatter: readRgb('--crt-phosphor-scatter', [ 90, 220, 150]),
-        colorDark:    readRgb('--crt-phosphor-dark',    [ 12,  60,  40]),
+        // CRT palette (pulled from global.css tokens; refreshed on theme toggle)
+        colorBar:     [128, 255, 176] as [number, number, number],
+        colorScatter: [ 90, 220, 150] as [number, number, number],
+        colorDark:    [ 12,  60,  40] as [number, number, number],
+        barWidth:     1.4,
         darkChance: 0.03,
       };
+
+      const syncTheme = () => {
+        const isLight = document.documentElement.dataset.theme === 'light';
+        cfg.colorBar     = readRgb('--crt-phosphor-bar',     isLight ? [ 12,  12,  12] : [128, 255, 176]);
+        cfg.colorScatter = readRgb('--crt-phosphor-scatter', isLight ? [ 34,  34,  34] : [ 90, 220, 150]);
+        cfg.colorDark    = readRgb('--crt-phosphor-dark',    isLight ? [ 84,  84,  84] : [ 12,  60,  40]);
+        cfg.barWidth     = isLight ? 1.8 : 1.4;
+      };
+      syncTheme();
+      window.addEventListener('dw-theme-change', syncTheme);
 
       // Deterministic hash + 2D value noise (smooth-interp'd).
       const hash = (x: number, y: number): number => {
@@ -300,7 +318,7 @@
           let rr = rC, gg = gC, bb = bC;
           if (b.dark) { rr = dk[0]; gg = dk[1]; bb = dk[2]; }
 
-          const w = 1.4;
+          const w = cfg.barWidth;
           ctx.fillStyle = `rgba(${rr | 0},${gg | 0},${bb | 0},${Math.min(1, a).toFixed(3)})`;
           ctx.fillRect(x - w / 2, y - hFinal / 2, w, hFinal);
         }

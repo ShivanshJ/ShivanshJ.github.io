@@ -31,6 +31,15 @@ const {
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content={site.themeColor} />
+    <script is:inline define:vars={{ themeColorLight: site.themeColorLight }}>
+      try {
+        if (localStorage.getItem('dw-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', themeColorLight);
+        }
+      } catch (_) {}
+    </script>
     <slot name="head" />
   </head>
   <body class="text-text">

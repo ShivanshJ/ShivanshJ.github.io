@@ -108,6 +108,30 @@ const {
   .dw-tl-max   { background: var(--tl-max); }
   .dw-tl:hover { filter: brightness(1.08); }
 
+  /* Light mode: monochrome ink window dots + mono title */
+  :global(html[data-theme="light"]) .dw-tl-close {
+    background: #141414;
+    border-color: #141414;
+  }
+  :global(html[data-theme="light"]) .dw-tl-min,
+  :global(html[data-theme="light"]) .dw-tl-max {
+    background: transparent;
+    border: 1.25px solid rgb(14 14 14 / 0.42);
+  }
+  :global(html[data-theme="light"]) .dw-traffic:hover .dw-tl-close {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  :global(html[data-theme="light"]) .dw-traffic:hover .dw-tl-min,
+  :global(html[data-theme="light"]) .dw-traffic:hover .dw-tl-max {
+    border-color: #141414;
+  }
+  :global(html[data-theme="light"]) .dw-title {
+    font-family: "Geist Mono Variable", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+  }
+
   .dw-title {
     flex: 1;
     text-align: center;

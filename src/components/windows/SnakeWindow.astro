@@ -170,14 +170,22 @@ import Window from '../desktop/Window.astro';
     const COLS = canvas.width / CELL;
     const ROWS = canvas.height / CELL;
 
-    // --- Colors pulled once from global.css tokens for consistency
-    const css = getComputedStyle(document.documentElement);
-    const tok = (name: string) => css.getPropertyValue(name).trim();
-    const ACCENT = tok('--accent');
-    const GRID   = tok('--tint-subtle');
-    const STAGE  = tok('--scrim');
-    const HEAD   = tok('--text');
-    const FOOD   = tok('--danger');
+    // --- Colors pulled from global.css tokens (refreshed on theme toggle)
+    const tok = (name: string) =>
+      getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    let ACCENT = '';
+    let GRID   = '';
+    let STAGE  = '';
+    let HEAD   = '';
+    let FOOD   = '';
+    const syncColors = () => {
+      ACCENT = tok('--accent');
+      GRID   = tok('--tint-subtle');
+      STAGE  = tok('--scrim');
+      HEAD   = tok('--text');
+      FOOD   = tok('--danger');
+    };
+    syncColors();
 
     // --- State
     let snake: V[] = [];
@@ -341,5 +349,11 @@ import Window from '../desktop/Window.astro';
 
     // Initial paint (grid only, until player starts)
     drawGrid();
+
+    window.addEventListener('dw-theme-change', () => {
+      syncColors();
+      if (started && snake.length) draw();
+      else drawGrid();
+    });
   }
 </script>

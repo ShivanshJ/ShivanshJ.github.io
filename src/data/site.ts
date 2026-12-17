@@ -12,7 +12,8 @@ export const site = {
   behance: 'https://www.behance.net/ShivanshJ',
 
   url: 'https://shivanshj.github.io',
-  themeColor: '#232323', // must match --bg-rgb in src/styles/global.css (meta tag can't use CSS vars)
+  themeColor: '#232323',      // dark mode default (matches :root --bg-rgb in global.css)
+  themeColorLight: '#DBDBDB', // misty light mode (matches :root[data-theme="light"] --bg-rgb)
 
   // Cloudflare Worker that records hits and serves /stats.
   // Update this after `wrangler deploy` prints the live URL.
