@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#0A0A0B"/>
-  <text x="16" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="18" font-weight="700" fill="#FF6B35">S</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <style>
+    circle { stroke: #232323; }
+    @media (prefers-color-scheme: dark) {
+      circle { stroke: #FFFFFF; }
+    }
+  </style>
+  <circle cx="8" cy="8" r="6.5" fill="none" stroke-width="1"/>
 </svg>
