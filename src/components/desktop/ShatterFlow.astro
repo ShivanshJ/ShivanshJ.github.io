@@ -11,7 +11,6 @@
 ---
 <div class="dw-shatter" aria-hidden="true">
   <canvas class="dw-shatter-canvas"></canvas>
-  <div class="dw-shatter-scanlines"></div>
 </div>
 
 <style>
@@ -42,25 +41,9 @@
     width: 100%;
     height: 100%;
   }
-  .dw-shatter-scanlines {
-    position: absolute;
-    inset: 0;
-    background-image: repeating-linear-gradient(
-      to bottom,
-      var(--shadow-sm) 0px,
-      var(--shadow-sm) 1px,
-      transparent 1px,
-      transparent 3px
-    );
-    mix-blend-mode: multiply;
-    opacity: 0.5;
-  }
   :global(html[data-theme="light"]) .dw-shatter {
     opacity: 0.95;
     mix-blend-mode: multiply;
-  }
-  :global(html[data-theme="light"]) .dw-shatter-scanlines {
-    opacity: 0.16;
   }
   @media (max-width: 768px) {
     .dw-shatter {
